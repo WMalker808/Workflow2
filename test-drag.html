@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag Test</title>
+    <style>
+        .container {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+        }
+        .column {
+            width: 200px;
+            min-height: 300px;
+            border: 2px dashed #ccc;
+            padding: 10px;
+            background: #f9f9f9;
+        }
+        .item {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin: 5px 0;
+            cursor: grab;
+            user-select: none;
+        }
+        .item:active {
+            cursor: grabbing;
+        }
+        .item.dragging {
+            opacity: 0.5;
+        }
+        .column.drag-over {
+            background: #e8f4fd;
+            border-color: #3498db;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simple Drag Test</h1>
+    <div class="container">
+        <div class="column" id="col1">
+            <h3>Column 1</h3>
+            <div class="item" draggable="true" data-id="1">Item 1</div>
+            <div class="item" draggable="true" data-id="2">Item 2</div>
+        </div>
+        <div class="column" id="col2">
+            <h3>Column 2</h3>
+            <div class="item" draggable="true" data-id="3">Item 3</div>
+        </div>
+        <div class="column" id="col3">
+            <h3>Column 3</h3>
+        </div>
+    </div>
+
+    <script>
+        let draggedElement = null;
+
+        // Add drag listeners to all items
+        document.querySelectorAll('.item').forEach(item => {
+            item.addEventListener('dragstart', (e) => {
+                console.log('Drag started:', e.target.dataset.id);
+                draggedElement = e.target;
+                e.target.classList.add('dragging');
+                e.dataTransfer.setData('text/plain', e.target.dataset.id);
+            });
+
+            item.addEventListener('dragend', (e) => {
+                e.target.classList.remove('dragging');
+                draggedElement = null;
+            });
+        });
+
+        // Add drop listeners to columns
+        document.querySelectorAll('.column').forEach(column => {
+            column.addEventListener('dragover', (e) => {
+                e.preventDefault();
+            });
+
+            column.addEventListener('dragenter', (e) => {
+                e.preventDefault();
+                e.currentTarget.classList.add('drag-over');
+            });
+
+            column.addEventListener('dragleave', (e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) {
+                    e.currentTarget.classList.remove('drag-over');
+                }
+            });
+
+            column.addEventListener('drop', (e) => {
+                e.preventDefault();
+                e.currentTarget.classList.remove('drag-over');
+                
+                if (draggedElement) {
+                    console.log('Dropped in:', e.currentTarget.id);
+                    e.currentTarget.appendChild(draggedElement);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

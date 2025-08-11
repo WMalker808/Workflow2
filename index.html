@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGen Workflow System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1>NextGen Workflow</h1>
+        <nav class="view-nav">
+            <button id="workflowViewBtn" class="nav-btn active">Workflow</button>
+            <button id="analyticsViewBtn" class="nav-btn">Analytics</button>
+        </nav>
+        <div class="header-controls">
+            <div class="filters">
+                <select id="formatFilter">
+                    <option value="">All Formats</option>
+                    <option value="article">Article</option>
+                    <option value="video">Video</option>
+                    <option value="podcast">Podcast</option>
+                    <option value="newsletter">Newsletter</option>
+                    <option value="image-gallery">Image Gallery</option>
+                </select>
+                <select id="departmentFilter">
+                    <option value="">All Departments</option>
+                    <option value="UK">UK</option>
+                    <option value="Foreign">Foreign</option>
+                    <option value="Features">Features</option>
+                    <option value="Opinion">Opinion</option>
+                    <option value="US">US</option>
+                    <option value="Australia">Australia</option>
+                </select>
+                <select id="assigneeFilter">
+                    <option value="">All Assignees</option>
+                </select>
+                <input type="text" id="searchInput" placeholder="Search content...">
+            </div>
+            <div class="column-controls">
+                <button id="columnVisibilityBtn" class="btn-secondary">Columns ▼</button>
+                <div id="columnVisibilityPanel" class="column-visibility-panel">
+                    <div class="column-visibility-header">
+                        <span>Show/Hide Columns</span>
+                        <button id="showAllColumnsBtn" class="show-all-btn">Show All</button>
+                    </div>
+                    <div class="column-visibility-options">
+                        <label class="column-visibility-control" data-column="commissioned">
+                            <input type="checkbox" checked> Commissioned
+                        </label>
+                        <label class="column-visibility-control" data-column="writers">
+                            <input type="checkbox" checked> Writers
+                        </label>
+                        <label class="column-visibility-control" data-column="desk">
+                            <input type="checkbox" checked> Desk
+                        </label>
+                        <label class="column-visibility-control" data-column="subs">
+                            <input type="checkbox" checked> Subs
+                        </label>
+                        <label class="column-visibility-control" data-column="revise">
+                            <input type="checkbox" checked> Revise
+                        </label>
+                        <label class="column-visibility-control" data-column="scheduled">
+                            <input type="checkbox" checked> Scheduled
+                        </label>
+                        <label class="column-visibility-control" data-column="published">
+                            <input type="checkbox" checked> Published
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <button id="addContentBtn" class="btn-primary">+ Add Content</button>
+        </div>
+    </header>
+
+    <main id="workflowView" class="kanban-board">
+        <div class="column" data-status="commissioned">
+            <div class="column-header">
+                <h3>Commissioned</h3>
+                <span class="count">0</span>
+            </div>
+            <div class="column-content" id="commissioned"></div>
+        </div>
+
+        <div class="column" data-status="writers">
+            <div class="column-header">
+                <h3>Writers</h3>
+                <span class="count">0</span>
+            </div>
+            <div class="column-content" id="writers"></div>
+        </div>
+
+        <div class="column" data-status="desk">
+            <div class="column-header">
+                <h3>Desk</h3>
+                <span class="count">0</span>
+            </div>
+            <div class="column-content" id="desk"></div>
+        </div>
+
+        <div class="column" data-status="subs">
+            <div class="column-header">
+                <h3>Subs</h3>
+                <span class="count">0</span>
+            </div>
+            <div class="column-content" id="subs"></div>
+        </div>
+
+        <div class="column" data-status="revise">
+            <div class="column-header">
+                <h3>Revise</h3>
+                <span class="count">0</span>
+            </div>
+            <div class="column-content" id="revise"></div>
+        </div>
+
+        <div class="column" data-status="scheduled">
+            <div class="column-header">
+                <h3>Scheduled</h3>
+                <span class="count">0</span>
+            </div>
+            <div class="column-content" id="scheduled"></div>
+        </div>
+
+        <div class="column" data-status="published">
+            <div class="column-header">
+                <h3>Published</h3>
+                <span class="count">0</span>
+            </div>
+            <div class="column-content" id="published"></div>
+        </div>
+    </main>
+
+    <!-- Analytics View -->
+    <main id="analyticsView" class="analytics-view" style="display: none;">
+        <div class="analytics-header">
+            <h2>Workflow Analytics</h2>
+            <div class="analytics-controls">
+                <select id="analyticsTimeRange">
+                    <option value="24">Last 24 Hours</option>
+                    <option value="168">Last 7 Days</option>
+                    <option value="672" selected>Last 28 Days</option>
+                </select>
+                <select id="analyticsDepartment">
+                    <option value="">All Departments</option>
+                    <option value="UK">UK</option>
+                    <option value="Foreign">Foreign</option>
+                    <option value="Features">Features</option>
+                    <option value="Opinion">Opinion</option>
+                    <option value="US">US</option>
+                    <option value="Australia">Australia</option>
+                </select>
+                <select id="analyticsFormat">
+                    <option value="">All Formats</option>
+                    <option value="article">Article</option>
+                    <option value="video">Video</option>
+                    <option value="podcast">Podcast</option>
+                    <option value="newsletter">Newsletter</option>
+                    <option value="image-gallery">Image Gallery</option>
+                </select>
+                <select id="analyticsAssignee">
+                    <option value="">All Assignees</option>
+                </select>
+                <select id="analyticsPriority">
+                    <option value="">All Priorities</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+                <select id="analyticsLegalled">
+                    <option value="">All Legal Status</option>
+                    <option value="y">Y</option>
+                    <option value="n">N</option>
+                    <option value="n/a">N/A</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="analytics-content">
+            <!-- Current Status Overview -->
+            <section class="status-overview">
+                <h3>Current Status Distribution</h3>
+                <div class="status-cards">
+                    <div class="status-card" data-status="commissioned">
+                        <div class="status-name">Commissioned</div>
+                        <div class="status-count">0</div>
+                        <div class="status-change">+0</div>
+                    </div>
+                    <div class="status-card" data-status="writers">
+                        <div class="status-name">Writers</div>
+                        <div class="status-count">0</div>
+                        <div class="status-change">+0</div>
+                    </div>
+                    <div class="status-card" data-status="desk">
+                        <div class="status-name">Desk</div>
+                        <div class="status-count">0</div>
+                        <div class="status-change">+0</div>
+                    </div>
+                    <div class="status-card" data-status="subs">
+                        <div class="status-name">Subs</div>
+                        <div class="status-count">0</div>
+                        <div class="status-change">+0</div>
+                    </div>
+                    <div class="status-card" data-status="revise">
+                        <div class="status-name">Revise</div>
+                        <div class="status-count">0</div>
+                        <div class="status-change">+0</div>
+                    </div>
+                    <div class="status-card" data-status="scheduled">
+                        <div class="status-name">Scheduled</div>
+                        <div class="status-count">0</div>
+                        <div class="status-change">+0</div>
+                    </div>
+                    <div class="status-card" data-status="published">
+                        <div class="status-name">Published</div>
+                        <div class="status-count">0</div>
+                        <div class="status-change">+0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Historical Chart -->
+            <section class="historical-chart">
+                <h3>Historical Workflow Distribution</h3>
+                <p class="chart-description">Stacked bar chart showing total content volume and distribution across workflow stages over time. Each bar represents a time period, with colors showing the breakdown by stage.</p>
+                <div class="chart-container">
+                    <canvas id="workflowChart" width="1200" height="450"></canvas>
+                </div>
+                <div class="chart-legend">
+                    <div class="legend-item" data-status="commissioned">
+                        <span class="legend-color"></span>
+                        <span class="legend-label">Commissioned</span>
+                    </div>
+                    <div class="legend-item" data-status="writers">
+                        <span class="legend-color"></span>
+                        <span class="legend-label">Writers</span>
+                    </div>
+                    <div class="legend-item" data-status="desk">
+                        <span class="legend-color"></span>
+                        <span class="legend-label">Desk</span>
+                    </div>
+                    <div class="legend-item" data-status="subs">
+                        <span class="legend-color"></span>
+                        <span class="legend-label">Subs</span>
+                    </div>
+                    <div class="legend-item" data-status="revise">
+                        <span class="legend-color"></span>
+                        <span class="legend-label">Revise</span>
+                    </div>
+                    <div class="legend-item" data-status="scheduled">
+                        <span class="legend-color"></span>
+                        <span class="legend-label">Scheduled</span>
+                    </div>
+                    <div class="legend-item" data-status="published">
+                        <span class="legend-color"></span>
+                        <span class="legend-label">Published</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottleneck Analysis -->
+            <section class="bottleneck-analysis">
+                <h3>Bottleneck Analysis</h3>
+                <div class="bottleneck-alerts">
+                    <div class="alert-item">
+                        <div class="alert-icon">⚠️</div>
+                        <div class="alert-content">
+                            <div class="alert-title">High Volume in Subs</div>
+                            <div class="alert-description">3 items have been in Subs stage for more than 48 hours</div>
+                        </div>
+                    </div>
+                    <div class="alert-item">
+                        <div class="alert-icon">📈</div>
+                        <div class="alert-content">
+                            <div class="alert-title">Trending Up: Writers Stage</div>
+                            <div class="alert-description">Writers stage volume increased 40% in last 24 hours</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Department Breakdown -->
+            <section class="department-breakdown">
+                <h3>Department Breakdown</h3>
+                <div class="department-stats">
+                    <div class="dept-stat">
+                        <div class="dept-name">UK</div>
+                        <div class="dept-bar">
+                            <div class="dept-fill" style="width: 25%"></div>
+                        </div>
+                        <div class="dept-count">4 items</div>
+                    </div>
+                    <div class="dept-stat">
+                        <div class="dept-name">Features</div>
+                        <div class="dept-bar">
+                            <div class="dept-fill" style="width: 40%"></div>
+                        </div>
+                        <div class="dept-count">8 items</div>
+                    </div>
+                    <div class="dept-stat">
+                        <div class="dept-name">US</div>
+                        <div class="dept-bar">
+                            <div class="dept-fill" style="width: 15%"></div>
+                        </div>
+                        <div class="dept-count">3 items</div>
+                    </div>
+                    <div class="dept-stat">
+                        <div class="dept-name">Foreign</div>
+                        <div class="dept-bar">
+                            <div class="dept-fill" style="width: 10%"></div>
+                        </div>
+                        <div class="dept-count">2 items</div>
+                    </div>
+                    <div class="dept-stat">
+                        <div class="dept-name">Opinion</div>
+                        <div class="dept-bar">
+                            <div class="dept-fill" style="width: 10%"></div>
+                        </div>
+                        <div class="dept-count">2 items</div>
+                    </div>
+                    <div class="dept-stat">
+                        <div class="dept-name">Australia</div>
+                        <div class="dept-bar">
+                            <div class="dept-fill" style="width: 5%"></div>
+                        </div>
+                        <div class="dept-count">1 item</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Add Content Modal -->
+    <div id="addContentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Content</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="contentForm">
+                <div class="form-group">
+                    <label for="contentTitle">Title *</label>
+                    <input type="text" id="contentTitle" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contentFormat">Format *</label>
+                    <select id="contentFormat" required>
+                        <option value="">Select Format</option>
+                        <option value="article">Article</option>
+                        <option value="video">Video</option>
+                        <option value="podcast">Podcast</option>
+                        <option value="newsletter">Newsletter</option>
+                        <option value="image-gallery">Image Gallery</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="contentAssignee">Assignee *</label>
+                    <select id="contentAssignee" required>
+                        <option value="">Select Assignee</option>
+                        <option value="Alice Johnson">Alice Johnson</option>
+                        <option value="Bob Smith">Bob Smith</option>
+                        <option value="Carol Williams">Carol Williams</option>
+                        <option value="David Brown">David Brown</option>
+                        <option value="Emma Davis">Emma Davis</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="contentDepartment">Department *</label>
+                    <select id="contentDepartment" required>
+                        <option value="">Select Department</option>
+                        <option value="UK">UK</option>
+                        <option value="Foreign">Foreign</option>
+                        <option value="Features">Features</option>
+                        <option value="Opinion">Opinion</option>
+                        <option value="US">US</option>
+                        <option value="Australia">Australia</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="contentDeadline">Deadline</label>
+                    <input type="date" id="contentDeadline">
+                </div>
+
+                <div class="form-group">
+                    <label for="contentPriority">Priority</label>
+                    <select id="contentPriority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="contentLegalled">Legalled</label>
+                    <select id="contentLegalled">
+                        <option value="n/a" selected>N/A</option>
+                        <option value="y">Y</option>
+                        <option value="n">N</option>
+                    </select>
+                </div>
+
+                <!-- Format-specific fields -->
+                <div id="articleFields" class="format-fields">
+                    <div class="form-group">
+                        <label for="wordCount">Target Word Count</label>
+                        <input type="number" id="wordCount" placeholder="e.g. 800">
+                    </div>
+                    <div class="form-group">
+                        <label for="articleCategory">Category</label>
+                        <input type="text" id="articleCategory" placeholder="e.g. Politics, Sports">
+                    </div>
+                </div>
+
+                <div id="videoFields" class="format-fields">
+                    <div class="form-group">
+                        <label for="videoDuration">Target Duration (minutes)</label>
+                        <input type="number" id="videoDuration" placeholder="e.g. 5">
+                    </div>
+                    <div class="form-group">
+                        <label for="videoTalent">Talent/Host</label>
+                        <input type="text" id="videoTalent">
+                    </div>
+                </div>
+
+                <div id="podcastFields" class="format-fields">
+                    <div class="form-group">
+                        <label for="podcastDuration">Target Duration (minutes)</label>
+                        <input type="number" id="podcastDuration" placeholder="e.g. 30">
+                    </div>
+                    <div class="form-group">
+                        <label for="podcastGuest">Guest</label>
+                        <input type="text" id="podcastGuest">
+                    </div>
+                </div>
+
+                <div id="newsletterFields" class="format-fields">
+                    <div class="form-group">
+                        <label for="newsletterTemplate">Template</label>
+                        <select id="newsletterTemplate">
+                            <option value="">Select Template</option>
+                            <option value="daily-brief">Daily Brief</option>
+                            <option value="weekly-roundup">Weekly Roundup</option>
+                            <option value="breaking-news">Breaking News Alert</option>
+                            <option value="feature-digest">Feature Digest</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="newsletterSubscribers">Target Subscribers</label>
+                        <select id="newsletterSubscribers">
+                            <option value="all">All Subscribers</option>
+                            <option value="premium">Premium Only</option>
+                            <option value="local">Local/Regional</option>
+                            <option value="segment">Specific Segment</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="galleryFields" class="format-fields">
+                    <div class="form-group">
+                        <label for="galleryImageCount">Target Image Count</label>
+                        <input type="number" id="galleryImageCount" placeholder="e.g. 10">
+                    </div>
+                    <div class="form-group">
+                        <label for="galleryTheme">Theme</label>
+                        <input type="text" id="galleryTheme">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contentBrief">Brief/Description</label>
+                    <textarea id="contentBrief" rows="3"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Create Content</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Content Modal -->
+    <div id="editContentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Content</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="editForm">
+                <input type="hidden" id="editContentId">
+                
+                <div class="form-group">
+                    <label for="editContentTitle">Title *</label>
+                    <input type="text" id="editContentTitle" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editContentFormat">Format *</label>
+                    <select id="editContentFormat" required>
+                        <option value="">Select Format</option>
+                        <option value="article">Article</option>
+                        <option value="video">Video</option>
+                        <option value="podcast">Podcast</option>
+                        <option value="newsletter">Newsletter</option>
+                        <option value="image-gallery">Image Gallery</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="editContentStatus">Status *</label>
+                    <select id="editContentStatus" required>
+                        <option value="commissioned">Commissioned</option>
+                        <option value="writers">Writers</option>
+                        <option value="desk">Desk</option>
+                        <option value="subs">Subs</option>
+                        <option value="revise">Revise</option>
+                        <option value="scheduled">Scheduled</option>
+                        <option value="published">Published</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="editContentAssignee">Assignee *</label>
+                    <select id="editContentAssignee" required>
+                        <option value="">Select Assignee</option>
+                        <option value="Alice Johnson">Alice Johnson</option>
+                        <option value="Bob Smith">Bob Smith</option>
+                        <option value="Carol Williams">Carol Williams</option>
+                        <option value="David Brown">David Brown</option>
+                        <option value="Emma Davis">Emma Davis</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="editContentDepartment">Department *</label>
+                    <select id="editContentDepartment" required>
+                        <option value="">Select Department</option>
+                        <option value="UK">UK</option>
+                        <option value="Foreign">Foreign</option>
+                        <option value="Features">Features</option>
+                        <option value="Opinion">Opinion</option>
+                        <option value="US">US</option>
+                        <option value="Australia">Australia</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="editContentDeadline">Deadline</label>
+                    <input type="date" id="editContentDeadline">
+                </div>
+
+                <div class="form-group">
+                    <label for="editContentPriority">Priority</label>
+                    <select id="editContentPriority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="editContentLegalled">Legalled</label>
+                    <select id="editContentLegalled">
+                        <option value="n/a">N/A</option>
+                        <option value="y">Y</option>
+                        <option value="n">N</option>
+                    </select>
+                </div>
+
+                <!-- Format-specific fields for editing -->
+                <div id="editArticleFields" class="format-fields">
+                    <div class="form-group">
+                        <label for="editWordCount">Target Word Count</label>
+                        <input type="number" id="editWordCount" placeholder="e.g. 800">
+                    </div>
+                    <div class="form-group">
+                        <label for="editArticleCategory">Category</label>
+                        <input type="text" id="editArticleCategory" placeholder="e.g. Politics, Sports">
+                    </div>
+                </div>
+
+                <div id="editVideoFields" class="format-fields">
+                    <div class="form-group">
+                        <label for="editVideoDuration">Target Duration (minutes)</label>
+                        <input type="number" id="editVideoDuration" placeholder="e.g. 5">
+                    </div>
+                    <div class="form-group">
+                        <label for="editVideoTalent">Talent/Host</label>
+                        <input type="text" id="editVideoTalent">
+                    </div>
+                </div>
+
+                <div id="editPodcastFields" class="format-fields">
+                    <div class="form-group">
+                        <label for="editPodcastDuration">Target Duration (minutes)</label>
+                        <input type="number" id="editPodcastDuration" placeholder="e.g. 30">
+                    </div>
+                    <div class="form-group">
+                        <label for="editPodcastGuest">Guest</label>
+                        <input type="text" id="editPodcastGuest">
+                    </div>
+                </div>
+
+                <div id="editNewsletterFields" class="format-fields">
+                    <div class="form-group">
+                        <label for="editNewsletterTemplate">Template</label>
+                        <select id="editNewsletterTemplate">
+                            <option value="">Select Template</option>
+                            <option value="daily-brief">Daily Brief</option>
+                            <option value="weekly-roundup">Weekly Roundup</option>
+                            <option value="breaking-news">Breaking News Alert</option>
+                            <option value="feature-digest">Feature Digest</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editNewsletterSubscribers">Target Subscribers</label>
+                        <select id="editNewsletterSubscribers">
+                            <option value="all">All Subscribers</option>
+                            <option value="premium">Premium Only</option>
+                            <option value="local">Local/Regional</option>
+                            <option value="segment">Specific Segment</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="editGalleryFields" class="format-fields">
+                    <div class="form-group">
+                        <label for="editGalleryImageCount">Target Image Count</label>
+                        <input type="number" id="editGalleryImageCount" placeholder="e.g. 10">
+                    </div>
+                    <div class="form-group">
+                        <label for="editGalleryTheme">Theme</label>
+                        <input type="text" id="editGalleryTheme">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="editContentBrief">Brief/Description</label>
+                    <textarea id="editContentBrief" rows="4"></textarea>
+                </div>
+
+                <div class="edit-metadata">
+                    <div class="metadata-item">
+                        <label>Created:</label>
+                        <span id="editCreatedAt">-</span>
+                    </div>
+                    <div class="metadata-item">
+                        <label>Last Updated:</label>
+                        <span id="editUpdatedAt">-</span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="editCancelBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Update Content</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
